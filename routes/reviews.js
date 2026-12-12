@@ -1,53 +1,71 @@
 const express = require("express");
-const router = express.Router({mergeParams: true});
+const router = express.Router({ mergeParams: true });
 const Listing = require("../models/listing.js");
 const Review = require("../models/review.js");
 const asyncWrap = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
+const { requireAuth } = require("../utils/auth.js");
+const { validateObjectId, validateReview } = require("../utils/validation.js");
 
-// Create Review Route
+router.use(validateObjectId("id"));
+
+// Create Review Route (authenticated users & admins)
 router.post(
   "/",
+  requireAuth,
+  validateReview,
   asyncWrap(async (req, res) => {
-    let { id } = req.params;
-    let listing = await Listing.findById(id);
+    const { id } = req.params;
+    const listing = await Listing.findById(id);
     if (!listing) {
       throw new ExpressError(404, "Listing not found!");
     }
 
-    // Validate review data
-    if (
-      !req.body.review ||
-      !req.body.review.rating ||
-      !req.body.review.comment
-    ) {
-      throw new ExpressError(400, "Rating and comment are required!");
-    }
-
-    let newReview = new Review(req.body.review);
+    const newReview = new Review({
+      ...req.body.review,
+      author: req.user._id,
+    });
     listing.reviews.push(newReview);
 
     await newReview.save();
     await listing.save();
 
-    console.log("Review added successfully!");
+    req.flash?.("success", "Review added successfully!");
     res.redirect(`/listings/${id}`);
   })
 );
 
-// Delete Review Route
+// Delete Review Route (review author or admin)
 router.delete(
   "/:reviewId",
+  requireAuth,
+  validateObjectId("reviewId"),
   asyncWrap(async (req, res) => {
-    let { id, reviewId } = req.params;
+    const { id, reviewId } = req.params;
 
-    // Remove review reference from listing
-    await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
+    const review = await Review.findById(reviewId);
+    if (!review) {
+      throw new ExpressError(404, "Review not found!");
+    }
 
-    // Delete the review document
+    const isAuthor = review.author && review.author.equals(req.user._id);
+    if (!isAuthor && req.user.role !== "admin") {
+      throw new ExpressError(
+        403,
+        "Forbidden: You can only delete your own reviews."
+      );
+    }
+
+    const listing = await Listing.findByIdAndUpdate(id, {
+      $pull: { reviews: reviewId },
+    });
+    if (!listing) {
+      throw new ExpressError(404, "Listing not found!");
+    }
+
     await Review.findByIdAndDelete(reviewId);
 
-    console.log("Review deleted successfully!");
+    req.flash?.("success", "Review deleted.");
     res.redirect(`/listings/${id}`);
   })
 );

@@ -1,0 +1,104 @@
+<% layout("./layouts/boilerplate.ejs") %>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="card border-0 shadow-sm p-4">
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <span class="wl-brand-icon mb-3">
+                            <i class="fa-regular fa-compass"></i>
+                        </span>
+                        <h3 class="font-display fw-bold mb-1">Welcome Back</h3>
+                        <p class="text-muted small mb-0">Sign in to book stays, leave reviews, or manage listings</p>
+                    </div>
+
+                    <% if (typeof errorMsg !== "undefined" && errorMsg) { %>
+                    <div class="alert alert-danger border-0 small" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i><%= errorMsg %>
+                    </div>
+                    <% } %>
+
+                    <form action="/login" method="POST" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="identifier" class="form-label fw-semibold">Username or Email</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="identifier"
+                                name="identifier"
+                                placeholder="admin or traveler"
+                                required
+                            >
+                            <div class="invalid-feedback">Please enter your username or email.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold">Password</label>
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <div class="invalid-feedback">Please enter your password.</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold">
+                            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                        </button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <!-- Seeded Test Accounts Helper -->
+                    <div class="bg-light rounded-3 p-3 mb-3">
+                        <div class="small fw-semibold text-dark mb-2">
+                            <i class="fas fa-key text-primary-custom me-1"></i>Demo Accounts
+                        </div>
+                        <div class="d-flex flex-column gap-2 small">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span><strong>Admin:</strong> <code>admin</code> / <code>Admin@123</code></span>
+                                <button type="button" class="btn btn-outline-dark btn-sm py-0 px-2" onclick="fillLogin('admin', 'Admin@123')">
+                                    Fill
+                                </button>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span><strong>User:</strong> <code>traveler</code> / <code>User@123</code></span>
+                                <button type="button" class="btn btn-outline-dark btn-sm py-0 px-2" onclick="fillLogin('traveler', 'User@123')">
+                                    Fill
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-center text-muted small mb-0">
+                        New to Wanderlust?
+                        <a href="/signup" class="text-primary-custom fw-semibold text-decoration-none">Create an account</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function fillLogin(identifier, password) {
+    document.getElementById("identifier").value = identifier;
+    document.getElementById("password").value = password;
+}
+(function () {
+    "use strict";
+    document.querySelectorAll(".needs-validation").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            form.classList.add("was-validated");
+        });
+    });
+})();
+</script>

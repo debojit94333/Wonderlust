@@ -1,0 +1,276 @@
+<% layout("./layouts/boilerplate.ejs") %>
+
+<!-- Hero Section -->
+<section class="wl-hero">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-8">
+                <span class="wl-hero-eyebrow mb-3">
+                    <i class="fas fa-sparkles text-warning"></i>
+                    Curated Stays Worldwide
+                </span>
+                <h1 class="wl-hero-title font-display fw-bold mb-3">
+                    Find places that feel like another world.
+                </h1>
+                <p class="wl-hero-subtitle mb-4">
+                    Discover beachfront cottages, mountain cabins, historic villas, and modern city lofts—handpicked for unforgettable journeys.
+                </p>
+
+                <!-- Search Bar -->
+                <form action="/listings" method="GET" class="wl-search-pill d-flex align-items-center mb-3">
+                    <i class="fas fa-search text-muted ms-3"></i>
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control"
+                        placeholder="Search by destination, country, or stay name (e.g. Malibu, Italy, Villa)..."
+                        aria-label="Search destinations"
+                    >
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold flex-shrink-0">
+                        Explore
+                    </button>
+                </form>
+
+                <!-- Quick Destination Chips -->
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+                    <span class="small text-white-50 me-1">Popular:</span>
+                    <a href="/listings?q=Malibu" class="wl-chip">Malibu</a>
+                    <a href="/listings?q=Italy" class="wl-chip">Italy</a>
+                    <a href="/listings?q=Aspen" class="wl-chip">Aspen</a>
+                    <a href="/listings?q=Tokyo" class="wl-chip">Tokyo</a>
+                    <a href="/listings?q=Villa" class="wl-chip">Villas</a>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="/listings" class="btn btn-primary btn-lg rounded-pill px-4 fw-semibold">
+                        Browse All Stays <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                    <% if (typeof currentUser !== "undefined" && currentUser && currentUser.role === 'admin') { %>
+                    <a href="/listings/new" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                        <i class="fas fa-plus me-2"></i>Host Your Space
+                    </a>
+                    <% } else if (typeof currentUser !== "undefined" && currentUser) { %>
+                    <a href="/bookings" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                        <i class="fas fa-suitcase-rolling me-2"></i>My Bookings
+                    </a>
+                    <% } else { %>
+                    <a href="/login" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                        <i class="fas fa-sign-in-alt me-2"></i>Sign In to Book
+                    </a>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Live Stats Column -->
+            <div class="col-lg-4">
+                <div class="row g-3">
+                    <div class="col-6 col-lg-12">
+                        <div class="wl-stat-card">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="fs-2 fw-bold"><%= totalListings %></div>
+                                    <div class="small text-white-50">Active Stays Listed</div>
+                                </div>
+                                <i class="fas fa-house-chimney fa-2x text-white-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-12">
+                        <div class="wl-stat-card">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="fs-2 fw-bold"><%= countriesCount %></div>
+                                    <div class="small text-white-50">Countries Represented</div>
+                                </div>
+                                <i class="fas fa-earth-americas fa-2x text-white-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="wl-stat-card">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="fs-5 fw-semibold">Verified Guest Reviews</div>
+                                    <div class="small text-white-50">Real ratings &amp; feedback on every stay</div>
+                                </div>
+                                <i class="fas fa-star fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Travel Styles Section -->
+<section class="container my-5 pt-2">
+    <div class="row g-3">
+        <div class="col-sm-6 col-lg-3">
+            <a href="/listings?q=Beach" class="wl-category-card">
+                <span class="wl-category-icon"><i class="fas fa-umbrella-beach"></i></span>
+                <div>
+                    <div class="fw-bold">Coastal Escapes</div>
+                    <small class="text-muted">Oceanfront &amp; island stays</small>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <a href="/listings?q=Mountain" class="wl-category-card">
+                <span class="wl-category-icon"><i class="fas fa-mountain-sun"></i></span>
+                <div>
+                    <div class="fw-bold">Mountain Cabins</div>
+                    <small class="text-muted">Alpine air &amp; scenic trails</small>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <a href="/listings?q=Villa" class="wl-category-card">
+                <span class="wl-category-icon"><i class="fas fa-landmark"></i></span>
+                <div>
+                    <div class="fw-bold">Historic Villas</div>
+                    <small class="text-muted">Timeless architectural charm</small>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <a href="/listings?q=Loft" class="wl-category-card">
+                <span class="wl-category-icon"><i class="fas fa-city"></i></span>
+                <div>
+                    <div class="fw-bold">Urban Lofts</div>
+                    <small class="text-muted">Right in the city pulse</small>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Stays Section -->
+<section class="container my-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <span class="text-primary-custom fw-semibold small text-uppercase">Featured Collection</span>
+            <h2 class="font-display fw-bold mb-1">Handpicked Stays to Inspire You</h2>
+            <p class="text-muted mb-0">Explore recent properties added by hosts across the globe.</p>
+        </div>
+        <a href="/listings" class="btn btn-outline-primary rounded-pill px-4">
+            View All Stays <i class="fas fa-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+    <% if (featuredListings && featuredListings.length > 0) { %>
+    <div class="row g-4">
+        <% for (let listing of featuredListings) { %>
+        <div class="col-lg-4 col-md-6">
+            <div class="card listing-card h-100 position-relative">
+                <div class="listing-img-wrap">
+                    <img
+                        src="<%= typeof listing.image === 'object' && listing.image ? listing.image.url : listing.image %>"
+                        class="listing-img"
+                        alt="<%= listing.title %>"
+                    >
+                    <div class="position-absolute top-0 end-0 m-3">
+                        <span class="wl-price-badge">
+                            ₹<%= listing.price != null ? listing.price.toLocaleString('en-IN') : 'N/A' %>/night
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body d-flex flex-column p-4">
+                    <p class="text-muted small mb-1">
+                        <i class="fas fa-map-marker-alt text-primary-custom me-1"></i>
+                        <%= listing.location %>, <%= listing.country %>
+                    </p>
+                    <h5 class="card-title mb-2">
+                        <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark stretched-link">
+                            <%= listing.title %>
+                        </a>
+                    </h5>
+                    <p class="text-muted small flex-grow-1 mb-3">
+                        <% const desc = listing.description || ""; %>
+                        <%= desc.length > 95 ? desc.substring(0, 95) + "..." : desc %>
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                        <span class="small fw-semibold text-primary-custom">
+                            View Stay <i class="fas fa-chevron-right ms-1"></i>
+                        </span>
+                        <span class="small text-muted">
+                            <i class="fas fa-comment-dots me-1"></i>
+                            <%= listing.reviews ? listing.reviews.length : 0 %> reviews
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% } %>
+    </div>
+    <% } else { %>
+    <div class="card border-0 p-5 text-center">
+        <div class="py-3">
+            <i class="fas fa-compass fa-3x text-primary-custom mb-3"></i>
+            <h4 class="fw-bold">No Stays Listed Yet</h4>
+            <p class="text-muted mb-4">Seed sample listings with <code>npm run seed</code> or create your first stay directly.</p>
+            <a href="/listings/new" class="btn btn-primary rounded-pill px-4">
+                <i class="fas fa-plus me-2"></i>Create First Listing
+            </a>
+        </div>
+    </div>
+    <% } %>
+</section>
+
+<!-- Why Wanderlust -->
+<section class="container my-5 py-3">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 p-4">
+                <div class="wl-category-icon mb-3"><i class="fas fa-shield-heart"></i></div>
+                <h5 class="fw-bold">Validated &amp; Reliable</h5>
+                <p class="text-muted mb-0 small">
+                    Every listing and guest review goes through schema and route validation so property details stay accurate.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 p-4">
+                <div class="wl-category-icon mb-3"><i class="fas fa-indian-rupee-sign"></i></div>
+                <h5 class="fw-bold">Transparent Pricing</h5>
+                <p class="text-muted mb-0 small">
+                    Clear nightly rates with instant sorting from budget getaways to luxury estates—zero hidden surprises.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 p-4">
+                <div class="wl-category-icon mb-3"><i class="fas fa-star"></i></div>
+                <h5 class="fw-bold">Community Reviews</h5>
+                <p class="text-muted mb-0 small">
+                    Read authentic star ratings and traveler notes before you book, or share your own stay experience.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Host CTA Banner -->
+<section class="container my-5">
+    <div class="wl-cta-banner">
+        <div class="row align-items-center gy-3">
+            <div class="col-lg-8">
+                <h2 class="font-display fw-bold mb-2">Have a unique space to share?</h2>
+                <p class="text-white-50 mb-0">
+                    Publish your cottage, apartment, or villa in under two minutes and welcome travelers from around the world.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <% if (typeof currentUser !== "undefined" && currentUser && currentUser.role === 'admin') { %>
+                <a href="/listings/new" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold text-dark">
+                    <i class="fas fa-plus me-2 text-primary-custom"></i>List Your Property
+                </a>
+                <% } else { %>
+                <a href="/listings" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold text-dark">
+                    <i class="fas fa-compass me-2 text-primary-custom"></i>Explore &amp; Book
+                </a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</section>

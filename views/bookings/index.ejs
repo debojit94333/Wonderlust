@@ -1,0 +1,112 @@
+<% layout("./layouts/boilerplate.ejs") %>
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="font-display fw-bold mb-1">
+                <%= currentUser && currentUser.role === 'admin' ? 'All Platform Bookings' : 'My Bookings' %>
+            </h2>
+            <p class="text-muted mb-0">
+                <%= bookings.length %> <%= bookings.length === 1 ? 'reservation' : 'reservations' %> found
+            </p>
+        </div>
+        <a href="/listings" class="btn btn-primary rounded-pill px-4">
+            <i class="fas fa-compass me-2"></i>Explore Stays
+        </a>
+    </div>
+
+    <% if (bookings && bookings.length > 0) { %>
+    <div class="row g-4">
+        <% for (let booking of bookings) { %>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex gap-3 align-items-start">
+                        <% if (booking.listing) { %>
+                        <img
+                            src="<%= typeof booking.listing.image === 'object' && booking.listing.image ? booking.listing.image.url : booking.listing.image %>"
+                            alt="<%= booking.listing.title %>"
+                            class="rounded-3 flex-shrink-0"
+                            style="width: 110px; height: 90px; object-fit: cover;"
+                        >
+                        <% } %>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <h5 class="fw-bold mb-1">
+                                    <% if (booking.listing) { %>
+                                    <a href="/listings/<%= booking.listing._id %>" class="text-decoration-none text-dark">
+                                        <%= booking.listing.title %>
+                                    </a>
+                                    <% } else { %>
+                                    <span class="text-muted">Listing removed</span>
+                                    <% } %>
+                                </h5>
+                                <span class="badge <%= booking.status === 'confirmed' ? 'bg-success' : 'bg-secondary' %> text-capitalize">
+                                    <%= booking.status %>
+                                </span>
+                            </div>
+
+                            <% if (booking.listing) { %>
+                            <p class="text-muted small mb-2">
+                                <i class="fas fa-map-marker-alt text-primary-custom me-1"></i>
+                                <%= booking.listing.location %>, <%= booking.listing.country %>
+                            </p>
+                            <% } %>
+
+                            <% if (currentUser && currentUser.role === 'admin' && booking.user) { %>
+                            <p class="small text-muted mb-2">
+                                <i class="fas fa-user me-1"></i>
+                                Guest: <strong>@<%= booking.user.username %></strong>
+                            </p>
+                            <% } %>
+                        </div>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <div class="row g-2 small text-muted mb-3">
+                        <div class="col-sm-4">
+                            <div class="fw-semibold text-dark">Check-in</div>
+                            <%= new Date(booking.checkIn).toLocaleDateString() %>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="fw-semibold text-dark">Check-out</div>
+                            <%= new Date(booking.checkOut).toLocaleDateString() %>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="fw-semibold text-dark">Guests</div>
+                            <%= booking.guests %> <%= booking.guests === 1 ? 'guest' : 'guests' %>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-muted small">Total:</span>
+                            <span class="fs-5 fw-bold text-primary-custom ms-1">
+                                ₹<%= booking.totalPrice != null ? booking.totalPrice.toLocaleString('en-IN') : '0' %>
+                            </span>
+                        </div>
+                        <% if (booking.status === 'confirmed') { %>
+                        <form method="POST" action="/bookings/<%= booking._id %>/cancel" onsubmit="return confirm('Cancel this booking?')">
+                            <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                                Cancel Booking
+                            </button>
+                        </form>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% } %>
+    </div>
+    <% } else { %>
+    <div class="card border-0 text-center py-5">
+        <div class="card-body">
+            <i class="fas fa-suitcase-rolling fa-3x text-muted mb-3"></i>
+            <h4 class="fw-bold">No Bookings Yet</h4>
+            <p class="text-muted mb-4">Find a curated stay you love and reserve your dates.</p>
+            <a href="/listings" class="btn btn-primary rounded-pill px-4">Browse Stays</a>
+        </div>
+    </div>
+    <% } %>
+</div>

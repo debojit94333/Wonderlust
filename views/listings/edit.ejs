@@ -1,14 +1,14 @@
 <% layout("./layouts/boilerplate.ejs") %>
 
-<div class="container mt-4">
+<div class="container mt-4 mb-5">
     <!-- Header -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="d-flex align-items-center mb-3">
+            <div class="d-flex align-items-center mb-2">
                 <a href="/listings/<%= listingData._id %>" class="btn btn-outline-secondary me-3">
                     <i class="fas fa-arrow-left"></i>
                 </a>
-                <h2 class="mb-0">Edit Listing</h2>
+                <h2 class="font-display fw-bold mb-0">Edit Listing</h2>
             </div>
         </div>
     </div>
@@ -18,33 +18,42 @@
         <div class="col-lg-8">
             <div class="card border-0 shadow-sm">
                 <div class="card-body p-4">
-                    <form method="POST" action="/listings/<%= listingData._id %>?_method=PUT">
-                        
+                    <form method="POST" action="/listings/<%= listingData._id %>?_method=PUT" class="needs-validation" novalidate>
                         <!-- Title -->
                         <div class="mb-3">
                             <label for="title" class="form-label">
-                                <i class="fas fa-home me-2"></i>Property Title
+                                <i class="fas fa-home me-2"></i>Property Title *
                             </label>
-                            <input type="text" 
-                                   class="form-control" 
-                                   id="title"
-                                   name="listing[title]" 
-                                   value="<%= listingData.title %>"
-                                   placeholder="Enter a catchy title for your property"
-                                   required>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="title"
+                                name="listing[title]"
+                                value="<%= listingData.title %>"
+                                placeholder="Enter a catchy title for your property"
+                                minlength="3"
+                                maxlength="100"
+                                required
+                            >
+                            <div class="invalid-feedback">Please provide a title (3-100 characters).</div>
                         </div>
 
                         <!-- Description -->
                         <div class="mb-3">
                             <label for="description" class="form-label">
-                                <i class="fas fa-align-left me-2"></i>Description
+                                <i class="fas fa-align-left me-2"></i>Description *
                             </label>
-                            <textarea class="form-control" 
-                                      id="description"
-                                      name="listing[description]" 
-                                      rows="4"
-                                      placeholder="Describe your property..."
-                                      required><%= listingData.description %></textarea>
+                            <textarea
+                                class="form-control"
+                                id="description"
+                                name="listing[description]"
+                                rows="4"
+                                placeholder="Describe your property..."
+                                minlength="10"
+                                maxlength="1000"
+                                required
+                            ><%= listingData.description %></textarea>
+                            <div class="invalid-feedback">Please provide a description (10-1000 characters).</div>
                         </div>
 
                         <!-- Image URL -->
@@ -52,29 +61,35 @@
                             <label for="image" class="form-label">
                                 <i class="fas fa-camera me-2"></i>Image URL
                             </label>
-                            <input type="url" 
-                                   class="form-control" 
-                                   id="image"
-                                   name="listing[image][url]" 
-                                   value="<%= typeof listingData.image === 'object' ? listingData.image.url : listingData.image %>"
-                                   placeholder="https://example.com/image.jpg">
-                            <div class="form-text">Paste a URL to an image of your property</div>
+                            <input
+                                type="url"
+                                class="form-control"
+                                id="image"
+                                name="listing[image][url]"
+                                value="<%= typeof listingData.image === 'object' && listingData.image ? listingData.image.url : listingData.image %>"
+                                placeholder="https://example.com/image.jpg"
+                            >
+                            <div class="form-text">Leave blank to use the default property image</div>
                         </div>
 
                         <!-- Price -->
                         <div class="mb-3">
                             <label for="price" class="form-label">
-                                <i class="fas fa-rupee-sign me-2"></i>Price per Night
+                                <i class="fas fa-rupee-sign me-2"></i>Price per Night *
                             </label>
                             <div class="input-group">
                                 <span class="input-group-text">₹</span>
-                                <input type="number" 
-                                       class="form-control" 
-                                       id="price"
-                                       name="listing[price]" 
-                                       value="<%= listingData.price %>"
-                                       min="0"
-                                       required>
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    id="price"
+                                    name="listing[price]"
+                                    value="<%= listingData.price %>"
+                                    min="0"
+                                    max="1000000"
+                                    required
+                                >
+                                <div class="invalid-feedback">Please enter a valid price (₹0 - ₹10,00,000).</div>
                             </div>
                         </div>
 
@@ -82,27 +97,37 @@
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label for="location" class="form-label">
-                                    <i class="fas fa-map-marker-alt me-2"></i>Location
+                                    <i class="fas fa-map-marker-alt me-2"></i>Location *
                                 </label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="location"
-                                       name="listing[location]" 
-                                       value="<%= listingData.location %>"
-                                       placeholder="City, State"
-                                       required>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="location"
+                                    name="listing[location]"
+                                    value="<%= listingData.location %>"
+                                    placeholder="City, State"
+                                    minlength="2"
+                                    maxlength="100"
+                                    required
+                                >
+                                <div class="invalid-feedback">Please enter a valid location.</div>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="country" class="form-label">
-                                    <i class="fas fa-flag me-2"></i>Country
+                                    <i class="fas fa-flag me-2"></i>Country *
                                 </label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="country"
-                                       name="listing[country]" 
-                                       value="<%= listingData.country %>"
-                                       placeholder="Country"
-                                       required>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="country"
+                                    name="listing[country]"
+                                    value="<%= listingData.country %>"
+                                    placeholder="Country"
+                                    minlength="2"
+                                    maxlength="50"
+                                    required
+                                >
+                                <div class="invalid-feedback">Please enter a valid country.</div>
                             </div>
                         </div>
 
@@ -121,3 +146,19 @@
         </div>
     </div>
 </div>
+
+<script>
+(function () {
+    "use strict";
+    const forms = document.querySelectorAll(".needs-validation");
+    forms.forEach((form) => {
+        form.addEventListener("submit", (event) => {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            form.classList.add("was-validated");
+        });
+    });
+})();
+</script>

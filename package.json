@@ -1,12 +1,23 @@
 {
   "name": "Wonderlust",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Full-stack travel stays and reviews web application built with Express.js, EJS, and MongoDB.",
+  "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "seed": "node init/init.js",
+    "seed:reset": "node init/init.js --reset",
+    "check": "node --check app.js && node --check routes/auth.js && node --check routes/bookings.js && node --check routes/listings.js && node --check routes/listingsId.js && node --check routes/reviews.js && node --check models/listing.js && node --check models/review.js && node --check models/user.js && node --check models/booking.js && node --check utils/config.js && node --check utils/auth.js && node --check utils/validation.js && node --check utils/Session.js && node --check init/init.js",
+    "test": "node --test tests/*.test.js"
   },
-  "keywords": [],
+  "keywords": [
+    "express",
+    "ejs",
+    "mongodb",
+    "mongoose",
+    "travel"
+  ],
   "author": "Debojit Roy",
   "license": "ISC",
   "type": "commonjs",

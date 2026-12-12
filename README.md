@@ -68,24 +68,30 @@ graph TD;
     cd Wonderlust
     npm install
     ```
-3. **Start the Application**
+4. **Start MongoDB (Docker)**
    ```bash
-    npm start
-    ```
-4. **Access the Application**
-   Open your browser and navigate to `http://localhost:3000`.
+   docker compose up -d
+   ```
+5. **Seed Sample Listings (Optional)**
+   ```bash
+   npm run seed
+   ```
+6. **Start the Application**
+   ```bash
+   npm start
+   ```
+7. **Access the Application**
+   Open your browser and navigate to `http://localhost:8080`.
+   - Landing page: `http://localhost:8080/`
+   - Listings explorer: `http://localhost:8080/listings`
+   - Health check: `http://localhost:8080/health`
 
-## 🤖 GitHub Actions
+## 🧪 Testing & CI/CD
 
-This repository uses GitHub Actions for automated testing and deployment. The workflow is defined in `.github/workflows/main.yml` and includes steps for installing dependencies, running tests, and deploying to a production environment.
-
-```mermaid
-graph TD;
-  workflow-->checkout;
-  workflow-->install;
-  workflow-->test;
-  workflow-->deploy;
-```
+- Run syntax checks: `npm run check`
+- Run unit and integration tests: `npm test`
+- Full containerized stack (App + MongoDB): `docker compose --profile full up -d --build`
+- GitHub Actions workflow is configured in `.github/workflows/main.yml`.
 
 
 
